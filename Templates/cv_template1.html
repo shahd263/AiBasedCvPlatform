@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ response.header.fullName }} - {{ response.header.jobTitle }}</title>
+    <style>
+        /* Page Setup — tighter margins on all sides */
+        @page {
+            size: A4;
+            margin: 0.4in;
+        }
+
+        body { 
+            font-family: "Times New Roman", Times, "Liberation Serif", serif;
+            margin: 0; 
+            padding: 0;
+            color: #000;
+            line-height: 1.1;
+            background-color: #fff;
+            font-size: 10pt;
+        }
+
+        /* Container mirrors @page margins on screen */
+        .page-container {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 6px auto;
+            padding: 0.4in;
+            box-sizing: border-box;
+        }
+
+        /* Header: name & title left, contact lines stacked right */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1.25em;
+            margin-bottom: 4px;
+        }
+
+        .header-left {
+            text-align: left;
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+
+        .header-right {
+            text-align: right;
+            flex: 0 0 auto;
+            max-width: 48%;
+        }
+
+        .contact-line {
+            font-size: 9.5pt;
+            color: #000;
+            line-height: 1.25;
+            margin: 0 0 2px 0;
+        }
+
+        .contact-line:last-child {
+            margin-bottom: 0;
+        }
+
+        .contact-line a {
+            color: inherit;
+            text-decoration: none;
+        }
+        
+        h1 { 
+            font-size: 40px;
+            margin: 0; 
+            font-weight: bold; 
+            letter-spacing: 0;
+            line-height: 1.1;
+            text-align: left;
+        }
+        
+        .subtitle { 
+            font-size: 15pt; 
+            margin: 2px 0 0 0; 
+            font-weight: bold; 
+            color: #000;
+            line-height: 1.1;
+            text-align: left;
+        }
+
+        /* Section titles: bold italic + rule to right margin */
+        h2 { 
+            display: flex;
+            align-items: center;
+            font-size: 12.5pt; 
+            text-transform: capitalize; 
+            margin: 5px 0 5px 0; 
+            padding: 0;
+            line-height: 1.1;
+            font-weight: bold;
+            font-style: italic;
+            border: none;
+        }
+
+        h2::after {
+            content: '';
+            flex: 1 1 auto;
+            border-bottom: 1px solid #000;
+            margin-left: 0.35em;
+            margin-bottom: 5px;
+            min-width: 0.5em;
+        }
+
+        /* First section on page: tight gap after header / summary */
+        .page-container > h2:first-of-type,
+        .summary + h2 {
+            margin-top: 4px;
+        }
+
+        /* Top row: job/project name (bold black) | dates (italic, right) */
+        .entry-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: baseline;
+            gap: 0.75em;
+            font-size: 10pt;
+            line-height: 1.1;
+            margin: 0;
+            padding: 0;
+        }
+
+        .entry-job-title {
+            font-weight: bold;
+            font-style: normal;
+            color: #000;
+            min-width: 0;
+        }
+
+        .entry-header .entry-dates {
+            font-style: italic;
+            font-weight: normal;
+            color: #000;
+            flex-shrink: 0;
+            text-align: right;
+        }
+
+        /* Company & location — line under title: italic, dark grey, tight to title */
+        .entry-subheader {
+            font-style: italic;
+            font-weight: normal;
+            font-size: 10pt;
+            line-height: 1.1;
+            color: #444;
+            margin: 0;
+            padding: 0;
+        }
+
+        .entry {
+            margin-bottom: 2px;
+        }
+
+        .project-url {
+            margin: 0 0 1px 0;
+            line-height: 1.1;
+        }
+
+        .project-url a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Body text — minimal vertical gaps */
+        p, li { 
+            font-size: 10pt;
+            margin: 0 0 1px 0; 
+            line-height: 1.1;
+        }
+
+        ul { 
+            margin: 1px 0 4px 1.1em; 
+            padding: 0; 
+            list-style-type: disc;
+        }
+        li { 
+            margin-bottom: 0; 
+            padding-left: 2px; 
+        }
+        
+        .summary {
+            margin-bottom: 0;
+        }
+
+        .summary p {
+            font-size: 10pt;
+            text-align: justify;
+            margin-bottom: 0;
+            line-height: 1.1;
+        }
+
+        .skills-section p {
+            line-height: 1.1;
+        }
+
+        .skills-section ul,
+        .certifications-section ul {
+            margin-bottom: 3px;
+        }
+
+        /* Languages: one row (wraps), spaced apart — no bullets */
+        .languages-section ul {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.35em 1.25em;
+            list-style: none;
+            margin: 0 0 3px 0;
+            padding: 0;
+            font-size: 10pt;
+        }
+
+        .languages-section ul li {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .certifications-section li {
+            font-size: 10pt;
+            text-align: justify;
+        }
+        .certifications-section ul {
+            font-size: 10pt;
+            text-align: justify;
+        }
+        /* Printing adjustments */
+        @media print {
+            .page-container {
+                margin: 0;
+                padding: 0;
+                width: auto;
+                min-height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-container">
+        <header>
+            <div class="header-left">
+                <h1>{% if response.header.fullName %}{{ response.header.fullName }}{% endif %}</h1>
+                {% if response.header.jobTitle %}<p class="subtitle">{{ response.header.jobTitle }}</p>{% endif %}
+            </div>
+            {% if response.header.email or response.header.urls or response.header.location or response.header.phone %}
+            <div class="header-right">
+                {% if response.header.email %}
+                <div class="contact-line">{{ response.header.email }}</div>
+                {% endif %}
+                {% if response.header.urls %}
+                    {% for url in response.header.urls %}
+                <div class="contact-line"><a href="{{ url }}">{{ url | replace('https://','') | replace('http://','') }}</a></div>
+                    {% endfor %}
+                {% endif %}
+                {% if response.header.location %}
+                <div class="contact-line">{{ response.header.location }}</div>
+                {% endif %}
+                {% if response.header.phone %}
+                <div class="contact-line">{{ response.header.phone }}</div>
+                {% endif %}
+            </div>
+            {% endif %}
+        </header>
+
+        {% if response.professionalSummary %}
+        <h2>Professional Summary</h2>
+        <div class="summary">
+            <p>{% if response.professionalSummary %}{{ response.professionalSummary }}{% endif %}</p>
+        </div>
+        {% endif %}
+
+        {% if response.experience %}
+        <h2>Work Experience</h2>
+        {% for exp in response.experience %}
+        <div class="entry">
+            <div class="entry-header">
+                <span class="entry-job-title">{% if exp.jobTitle %}{{ exp.jobTitle }}{% endif %}</span>
+                <span class="entry-dates">{{ exp.dates }}</span>
+            </div>
+            <div class="entry-subheader">
+                {% if exp.company %}{{ exp.company }}{% endif %}{% if exp.location %}, {{ exp.location }}{% endif %}
+            </div>
+            <ul>
+            {% for desc in exp.responsibilities %}
+                <li>{% if desc %}{{ desc }}{% endif %}</li>
+            {% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        {% if response.projects %}
+        <h2>Projects</h2>
+        {% for project in response.projects %}
+        <div class="entry">
+            <div class="entry-header">
+                <span class="entry-job-title"> {% if project.url %}<a href="{{ project.url }}">{% endif %}{% if project.name %}{{ project.name }}{% endif %}{% if project.url %}</a>{% endif %}: </span> 
+                <span class="entry-dates">{% if project.dates %}{{ project.dates }}{% endif %}</span>
+            </div>
+            <p>{% if project.description %}{{ project.description }}{% endif %}</p>
+            {% if project.technologies %}<p><strong>Technologies:</strong> {{ project.technologies | join(', ') }}</p>{% endif %}
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        {% if response.skills %}
+        <div class="skills-section">
+            <h2>Skills</h2>
+            <ul>
+            {% for skill, items in response.skills.items() %}
+                <li><strong>{% if skill %}{{ skill }}:{% endif %}</strong> {% if items %}{{ items | join(', ') }}{% endif %}{% if not loop.last %}  {% endif %}</li>
+            {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        {% if response.education %}
+        <h2>Education</h2>
+        {% for edu in response.education %}
+        <div class="entry">
+            <div class="entry-header">
+                <span class="entry-job-title">{% if edu.university %}{{ edu.university }}{% endif %}</span>
+                <span class="entry-dates">{% if edu.graduationYear %}{{ edu.graduationYear }}{% endif %}</span>
+            </div>
+            {% if edu.degree or edu.major %}
+            <div class="entry-subheader">{% if edu.degree %}{{ edu.degree }}{% endif %}{% if edu.major %}{% if edu.degree %}: {% endif %}{{ edu.major }}{% endif %}</div>
+            {% endif %}
+            {% if edu.gpa %}<p><strong>GPA:</strong> {{ edu.gpa }}</p>{% endif %}
+        </div>
+        {% endfor %}
+        {% endif %}
+    
+    {% if response.languages %}
+    <div class="languages-section">
+    <h2>Languages</h2>
+    <ul>
+    {% for lang in response.languages %}
+        <li><strong>{% if lang.language %}{{ lang.language }}:{% endif %}</strong> {% if lang.proficiency %}{{ lang.proficiency }}{% endif %}</li>
+    {% endfor %}
+    </ul>
+    </div>
+    {% endif %}
+
+    {% if response.certifications %}
+    <div class="certifications-section">
+    <h2>Certifications</h2>
+    <ul>
+    {% for cert in response.certifications %}
+        <li>{% if cert.name %}<strong>{{ cert.name }}</strong>{% endif %}{% if cert.issuer or cert.year %} ({% if cert.issuer %}{{ cert.issuer }}{% endif %}{% if cert.year %}{% if cert.issuer %}, {% endif %}{{ cert.year }}{% endif %}){% endif %}{% if not loop.last %}  {% endif %}</li>
+    {% endfor %}
+    </ul>
+    </div>
+    {% endif %}
+    
+    </div>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cover Letter - {{ response.candidate_name }}</title>
+    <style>
+        /* A4 Page Setup */
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        * {
+            box-sizing: border-box;
+            print-color-adjust: exact;
+            -webkit-print-color-adjust: exact;
+        }
+
+        body {
+            background-color: #e0e0e0;
+            font-family: "Times New Roman", Times, serif; /* Match the serif style in the image */
+            margin: 0;
+            padding: 0;
+            color: #000;
+        }
+
+        .page {
+            width: 210mm;
+            height: 297mm;
+            padding: 25mm 20mm;
+            margin: 10mm auto;
+            background: white;
+            position: relative;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        @media print {
+            body { background: none; }
+            .page { margin: 0; box-shadow: none; }
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 10px;
+        }
+
+        .name-title-box {
+            text-align: left;
+        }
+
+        h1 {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 0;
+            font-size: 28pt;
+            font-weight: 400;
+            font-family: "Helvetica", "Arial", sans-serif;
+        }
+
+        .job-title {
+            font-size: 18pt;
+            margin-top: 5px;
+            font-weight: 300;
+            font-family: "Helvetica", "Arial", sans-serif;
+        }
+
+        .contact-info {
+            text-align: right;
+            font-size: 10pt;
+            line-height: 1.4;
+        }
+
+        .divider-container {
+            margin-bottom: 40px;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid #000;
+            margin: 20px 0 15px 0;
+        }
+
+        .date-box {
+            text-align: right;
+            font-size: 11pt;
+        }
+
+        .content {
+            line-height: 1.5; 
+            font-size: 11pt;
+            text-align: left;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        /* Matches the image: "Sincerely," then space, then Name */
+        .signature-block {
+            margin-top: 50px;
+            font-size: 12pt;
+        }
+
+        .sincerely {
+            margin-bottom: 10px; /* Vertical gap for signature */
+        }
+
+        .signature-name {
+            font-weight: normal;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page">
+        <header>
+            <div class="name-title-box">
+                <h1>{% if response.candidate_name %}{{ response.candidate_name }}{% endif %}</h1>
+                <div class="job-title">{% if response.role_title %}{{ response.role_title }}{% endif %}</div>
+            </div>
+            
+            <div class="contact-info">
+                {% if response.phone %}{{ response.phone }}{% endif %}<br>
+                {% if response.email %}{{ response.email }}{% endif %}<br>
+                {% if response.location %}{{ response.location }}{% endif %}
+            </div>
+        </header>
+
+        <div class="divider-container">
+            <hr class="divider">
+            <div class="date-box">{% if response.date %}{{ response.date }}{% endif %}</div>
+        </div>
+
+        <main class="content">
+            <p>Dear {% if response.hiring_manager_name %}{{ response.hiring_manager_name }}{%else%}Hiring Manager{% endif %},</p>
+
+            <p>
+                {% if response.problem %}{{ response.problem }}{% endif %}
+            </p>
+
+            <p>
+                {% if response.solution %}{{ response.solution }}{% endif %}
+            </p>
+            <p>
+                {% if response.evidence %}{{ response.evidence }}{% endif %}
+            </p>
+            <p>
+                {% if response.call_to_action %}{{ response.call_to_action }}{% endif %}
+            </p>
+
+            <div class="signature-block">
+                <div class="sincerely">Sincerely,</div>
+                <div class="signature-name">{% if response.candidate_name %}{{ response.candidate_name }}{% endif %}</div>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>

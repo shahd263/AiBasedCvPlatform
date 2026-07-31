@@ -1,0 +1,40 @@
+# Web
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+
+# Database
+sqlalchemy[asyncio]>=2.0.0
+asyncpg>=0.29.0
+psycopg2-binary>=2.9.9
+alembic>=1.14.0
+
+# Config
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+email-validator>=2.0.0
+
+# Auth
+python-jose[cryptography]>=3.3.0
+bcrypt>=4.0.0
+firebase-admin>=6.5.0
+
+# CV processing
+python-docx>=1.0.0
+pdfplumber>=0.10.0
+weasyprint>=68.0
+jinja2>=3.0.0
+
+# AI
+google-genai
+anthropic
+groq
+
+# Utils
+# email-validator>=2.0.0
+python-dotenv>=1.0.0
+python-multipart>=0.0.9
+httpx>=0.27.0
+
+playwright
+bs4
+cachetools
